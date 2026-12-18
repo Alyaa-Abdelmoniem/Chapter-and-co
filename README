@@ -1,44 +1,220 @@
-# Chapter & Co. — Online Bookstore (HTML, CSS, JavaScript)
+# Chapter & Co. --- Online Bookstore
 
-An online bookstore for Egypt, built with plain HTML, CSS and JavaScript. You don't need to install anything: open `index.html` in a browser.
+A front-end online bookstore built for the Egyptian market using
+**HTML5, CSS3, and vanilla JavaScript**. The project offers a complete
+bookstore browsing experience, including book discovery, search and
+filtering, a shopping bag, a wishlist, checkout forms, and interactive
+discount games.
 
-## Files
+> **Demo project:** Product prices, ratings, and reviews are sample
+> data. No real payments are processed.
 
+------------------------------------------------------------------------
+
+## Features
+
+### Storefront & Shopping
+
+-   **Home page** featuring a hero section, book categories, best
+    sellers, new arrivals, and customer reviews.
+-   **Shop page** with live search, category, price, and rating filters,
+    plus sorting.
+-   **Book details** with support for multiple editions and cover
+    images.
+-   **Shopping bag** with quantity controls, promotional codes, and a
+    free-delivery progress indicator.
+-   **Wishlist** for saving favourite books.
+-   **Checkout** with Egyptian governorates, delivery and payment
+    options, form validation, and an order confirmation screen.
+
+### Interactive Experiences
+
+-   **Secret Gift:** Choose one of three gift boxes to reveal a
+    discount. Prizes use weighted random chances, and each visitor can
+    receive one gift.
+-   **Book Challenge:** Answer six randomly selected book questions,
+    each with a 15-second timer. Score at least five correct answers to
+    earn the `PLAYER15` discount code.
+
+### Additional Details
+
+-   Cart and wishlist data persist in the browser using `localStorage`.
+-   Book cover images include a CSS-generated fallback if an image fails
+    to load.
+-   The header and footer are shared across all pages through
+    JavaScript.
+-   Fonts have fallback options when Google Fonts are unavailable.
+
+------------------------------------------------------------------------
+
+## Tech Stack
+
+  Technology          Usage
+  ------------------- ----------------------------------------------
+  HTML5               Page structure
+  CSS3                Layout, styling, and responsive presentation
+  JavaScript (ES6+)   Application logic and interactivity
+  `localStorage`      Cart, wishlist, and visitor gift persistence
+  Lucide              Interface icons
+  Google Fonts        Playfair Display and Inter
+
+The project uses plain HTML, CSS, and JavaScript. **No frameworks, build
+tools, or installation are required.**
+
+------------------------------------------------------------------------
+
+## Getting Started
+
+### Run Locally
+
+1.  Download or clone this repository.
+2.  Open `index.html` in a modern web browser.
+
+That is all you need to run the project. An internet connection is only
+required to load the Google Fonts; local fallback fonts are used when
+offline.
+
+------------------------------------------------------------------------
+
+## Project Structure
+
+``` text
+Chapter-and-co/
+├── index.html          # Home page
+├── shop.html           # Book catalogue, search, filters, and sorting
+├── book.html           # Book details
+├── cart.html           # Shopping bag
+├── wishlist.html       # Saved books
+├── checkout.html       # Address, delivery, payment, and confirmation
+├── challenge.html      # Book Challenge game
+├── gift.html           # Secret Gift game
+├── css/
+│   └── style.css       # Main stylesheet
+├── js/
+│   ├── data.js         # Books, categories, promo codes, delivery prices,
+│   │                   # and governorates
+│   └── script.js       # Shared layout and application functionality
+└── images/             # Book cover images
 ```
-index.html      Home page: hero, categories, best sellers, new arrivals, games teaser, reviews, newsletter
-shop.html       All books with search, category / price / rating filters and sorting
-book.html       One book's details (book.html#palace-walk)
-cart.html       Shopping bag with quantities, promo code and delivery bar
-wishlist.html   Saved books
-checkout.html   Egyptian address form, delivery and payment, then order confirmation
-challenge.html  Book Challenge: 6 quick questions about the books
-gift.html       Secret Gift: pick one of three boxes to reveal a discount
-css/style.css   All the design
-js/data.js      The books, categories, promo codes, delivery prices and governorates
-js/script.js    Everything interactive
-images/         Book cover photos
-```
 
-## How it works (useful for explaining the project)
+------------------------------------------------------------------------
 
-- **Books come from one list.** `data.js` has an array called `BOOKS`. Each page uses JavaScript to turn that list into HTML (`bookCardHTML()` in `script.js`), so adding a book to the array shows it everywhere.
-- **Cart and wishlist use `localStorage`.** It's a small storage space in the browser, which is why your bag is still there after a refresh or when you change pages (`getCart()`, `saveCart()`).
-- **The book page reads the address.** In `book.html#palace-walk`, the part after `#` is the book's `id`. `location.hash` reads it.
-- **Filters** (`initShop()`) run `BOOKS.filter(...)` with the chosen category, price, rating and search text, then sort the result.
-- **Form validation** (`initCheckout()`) checks each field with a rule, for example an Egyptian mobile number must match `01X XXXX XXXX`, and shows the error under the field.
-- **Play with us** is a dropdown menu in the header (`PLAY_LINKS` in `script.js`) with two games.
-- **Secret Gift** (`initGift()`) picks a random prize with `Math.random()` (some prizes are rarer than others), saves it in `localStorage` so each visitor gets one gift, and the code can be applied to the bag.
-- **Book Challenge** (`initQuiz()`) builds 6 random questions from the books, runs a 15-second timer with `setInterval`, and if you score 5 or more it gives the code `PLAYER15`.
-- **Covers** are real photos stored in the `images` folder; each book in `data.js` points to its file with `image`. If a photo can't load, the `onerror` code removes it and a backup cover drawn with CSS (`.cover` in `style.css`) shows instead. Harry Potter 1 also has `image2`, so its page lets you switch between two editions.
-- **Header and footer** are written once in `script.js` (`renderHeader()`, `renderFooter()`) and added to every page, so the menu doesn't have to be copied into 7 files.
+## How It Works
 
-## Try it
+### Book Data
 
-- Promo codes: `CHAPTER10` (10% off), `PLAYER15` (15% off, won in the Book Challenge), `GIFT10` / `GIFT15` / `GIFT20` (from the secret gift)
-- Test card: any 16 digits, e.g. 4242 4242 4242 4242, expiry like 12/29
-- Mobile number: 01012345678
+The `js/data.js` file contains a central `BOOKS` array. The
+`bookCardHTML()` function in `js/script.js` uses this data to render
+book cards across the website. Adding a book to the array makes it
+available throughout the relevant pages.
 
-## Notes
+### Cart & Wishlist
 
-The books are real; publisher, year, pages and ISBN match the edition on each cover (checked against Open Library and booksellers). Prices in EGP, ratings and reviews are sample data. No real payment is taken.
-Icons are from Lucide (lucide.dev). Fonts are Playfair Display and Inter from Google Fonts. They need internet; without it the browser uses similar fonts.
+The cart and wishlist use browser `localStorage` through helper
+functions such as `getCart()` and `saveCart()`. This allows saved items
+to remain available after a page refresh or navigation between pages.
+
+### Book Details Routing
+
+Book details are selected using the URL hash. For example,
+`book.html#palace-walk` uses the value after `#` as the book ID,
+accessed through `location.hash`.
+
+### Search, Filtering & Sorting
+
+The `initShop()` function filters the `BOOKS` array based on the
+selected category, price range, rating, and search text, then sorts the
+matching results.
+
+### Checkout Validation
+
+The `initCheckout()` function validates checkout fields and displays
+relevant errors. Egyptian mobile numbers are checked against the
+expected `01X XXXX XXXX` format.
+
+### Secret Gift
+
+The `initGift()` function selects a discount prize using weighted random
+chances. The visitor's gift is stored in `localStorage`, and the
+resulting promo code can be applied to the shopping bag.
+
+### Book Challenge
+
+The `initQuiz()` function creates six random questions from the book
+data and runs a 15-second timer for each question. A score of five or
+more awards the `PLAYER15` promo code.
+
+### Book Cover Fallback
+
+Each book references its cover through the `image` property in
+`js/data.js`. If an image fails to load, an `onerror` handler removes it
+and displays a CSS-drawn fallback cover using the `.cover` class in
+`css/style.css`. Books with an `image2` property can switch between
+editions.
+
+### Shared Header & Footer
+
+The `renderHeader()` and `renderFooter()` functions in `js/script.js`
+add the shared navigation and footer to the website pages. The **Play
+with us** dropdown is generated from `PLAY_LINKS`.
+
+------------------------------------------------------------------------
+
+## Adding a New Book
+
+1.  Add the book cover image to the `images/` directory.
+2.  Add a new object to the `BOOKS` array in `js/data.js`.
+3.  Give the book a unique `id` and set its `image` property to the
+    cover image path.
+4.  Refresh the browser to see the new book in the relevant sections.
+
+The book details page can be accessed using `book.html#your-book-id`.
+
+------------------------------------------------------------------------
+
+## Demo & Test Values
+
+Use the following values to explore the demo features:
+
+  -----------------------------------------------------------------------
+  Purpose                             Value
+  ----------------------------------- -----------------------------------
+  Standard promo code (10% off)       `CHAPTER10`
+
+  Book Challenge prize (15% off)      `PLAYER15`
+
+  Secret Gift promo codes             `GIFT10`, `GIFT15`, `GIFT20`
+
+  Test card number                    `4242 4242 4242 4242` (or any 16
+                                      digits, as implemented)
+
+  Card expiry                         `12/29` (or any future date in
+                                      `MM/YY` format)
+
+  Test mobile number                  `01012345678`
+  -----------------------------------------------------------------------
+
+> These are demo values for testing the front-end flow only. The
+> checkout does not process real payments.
+
+------------------------------------------------------------------------
+
+## Project Notes
+
+-   Book titles and edition details are based on the displayed editions;
+    ratings, reviews, and prices are sample data.
+-   The project currently runs entirely in the browser and does not
+    include a back-end service or a live payment gateway.
+
+------------------------------------------------------------------------
+
+## Future Improvements
+
+-   Add a back-end and database for user accounts and orders.
+-   Integrate a real payment gateway.
+-   Add Arabic language support and a right-to-left (RTL) layout.
+-   Allow users to submit book reviews.
+
+------------------------------------------------------------------------
+
+**Chapter & Co.** --- Discover your next favourite book.
